@@ -24,7 +24,7 @@ public class Program
                 case "Importera historisk data från fil":
                     WeatherJson jsonService = new WeatherJson();
                     var (imported, rejected) = jsonService.ReadJson();
-                    AnsiConsole.WriteLine($"Imported: {imported}, Rejected: {rejected}");
+                    AnsiConsole.WriteLine($"{imported} rader importerade, {rejected} rader förkastade ");
                     break;
 
                 case "Hämta live-data från API":
