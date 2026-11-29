@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="FailSafeWeatherMonitor.Core/FailSafeWeatherMonitor.Core.csproj" Id="3a4e447d-f00d-420b-9b51-b027f0e748b4" />
+  <Project Path="FailSafeWeatherMonitor.Data/FailSafeWeatherMonitor.Data.csproj" Id="402d2871-b035-4b41-9930-d2de4ef29484" />
+  <Project Path="Inlämningsuppgift 2/FailSafeWeatherMonitor.ConsoleApp.csproj" />
+</Solution>

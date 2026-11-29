@@ -1,0 +1,54 @@
+﻿using Spectre.Console;
+
+namespace FailSafeWeatherMonitor;
+
+public class Program
+{
+    static void Main(string[] args)
+    {
+        bool running = true;
+
+        while (running)
+        {
+            string choice = AnsiConsole.Prompt(
+                new SelectionPrompt<string>()
+                    .Title("[green]FailSafe WeatherMonitor[/]")
+                    .AddChoices(
+                        "Importera historisk data från fil",
+                        "Hämta live-data från API",
+                        "Visa väderstatistik",
+                        "Avsluta"
+                    ));
+            switch (choice)
+            {
+                case "Importera historisk data från fil":
+                    WeatherJson jsonService = new WeatherJson();
+                    var (imported, rejected) = jsonService.ReadJson();
+                    AnsiConsole.WriteLine($"Imported: {imported}, Rejected: {rejected}");
+                    break;
+
+                case "Hämta live-data från API":
+                    WeatherApi apiService = new WeatherApi();
+                    apiService.GetWeather();
+                    break;
+
+                case "Visa väderstatistik":
+                    WeatherStatistics statisticsService = new WeatherStatistics();
+                    statisticsService.ShowStatistics();
+                    break;
+
+                case "Avsluta":
+                    running = false;
+                    break;
+            }
+            if (running)
+            {
+                AnsiConsole.WriteLine();
+                AnsiConsole.MarkupLine("[grey]Tryck på valfri tangent för att gå tillbaka till menyn...[/]");
+                Console.ReadKey();
+            }
+        }
+    }
+}
+
+
