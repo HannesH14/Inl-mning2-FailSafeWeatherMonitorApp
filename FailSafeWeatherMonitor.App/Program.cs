@@ -19,27 +19,34 @@ public class Program
                         "Visa väderstatistik",
                         "Avsluta"
                     ));
-            switch (choice)
+            try
             {
-                case "Importera historisk data från fil":
-                    WeatherJson jsonService = new WeatherJson();
-                    var (imported, rejected) = jsonService.ReadJson();
-                    AnsiConsole.WriteLine($"{imported} rader importerade, {rejected} rader förkastade ");
-                    break;
+                switch (choice)
+                {
+                    case "Importera historisk data från fil":
+                        WeatherJson jsonService = new WeatherJson();
+                        var (imported, rejected) = jsonService.ReadJson();
+                        AnsiConsole.WriteLine($"{imported} rader importerade, {rejected} rader förkastade ");
+                        break;
 
-                case "Hämta live-data från API":
-                    WeatherApi apiService = new WeatherApi();
-                    apiService.GetWeather();
-                    break;
+                    case "Hämta live-data från API":
+                        WeatherApi apiService = new WeatherApi();
+                        apiService.GetWeather();
+                        break;
 
-                case "Visa väderstatistik":
-                    WeatherStatistics statisticsService = new WeatherStatistics();
-                    statisticsService.ShowStatistics();
-                    break;
+                    case "Visa väderstatistik":
+                        WeatherStatistics statisticsService = new WeatherStatistics();
+                        statisticsService.ShowStatistics();
+                        break;
 
-                case "Avsluta":
-                    running = false;
-                    break;
+                    case "Avsluta":
+                        running = false;
+                        break;
+                }
+            }
+            catch (Exception ex)
+            {
+                AnsiConsole.MarkupLine($"[red]Något gick fel: {Markup.Escape(ex.Message)}[/]");
             }
             if (running)
             {
